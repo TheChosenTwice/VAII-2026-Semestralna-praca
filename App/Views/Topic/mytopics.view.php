@@ -36,7 +36,7 @@
                                  alt="<?= e($user->getName()) ?>'s profile picture">
                         </span>
                         <div>
-                            <a href="#"><?= e($topic->getTitle()) ?></a>
+                            <a href="<?= $link->url('topic.index', ['id' => $topic->getId()]) ?>"><?= e($topic->getTitle()) ?></a>
                             <p><?= e($category?->getName() ?? 'Uncategorized') ?></p>
                         </div>
                     </div>

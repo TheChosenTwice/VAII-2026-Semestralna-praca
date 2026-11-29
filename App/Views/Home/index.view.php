@@ -21,19 +21,11 @@
         <aside class="discussion-sidebar">
             <p class="section-label">BROWSE</p>
             <div class="browse-buttons">
-                <button>All discussions</button>
-                <button>Popular</button>
-                <button>Unanswered</button>
+                <button type="button" data-reset-filters>All discussions</button>
             </div>
 
             <p class="section-label">CATEGORIES</p>
-            <nav class="categories">
-                <a href="#"># General</a>
-                <a href="#"># Help</a>
-                <a href="#"># Announcements</a>
-                <a href="#"># Feedback</a>
-                <a href="#"># Off Topic</a>
-            </nav>
+            <nav class="categories" aria-label="Filter by category" data-category-filters></nav>
 
             <h2>A space for everyone</h2>
             <p>Be curious, stay respectful, and<br>keep the conversation helpful.</p>
@@ -44,19 +36,26 @@
             <div class="discussion-tools">
                 <label class="search-box">
                     <span>⌕</span>
-                    <input type="text" placeholder="Search discussions">
+                    <input id="discussion-search" type="search" placeholder="Search discussions"
+                           aria-label="Search by topic, user, or category">
                 </label>
-                <button class="activity-button">↕ <span>Latest activity</span></button>
+                <select class="activity-button" id="discussion-sort" aria-label="Sort discussions">
+                    <option value="newest">Newest posts</option>
+                    <option value="oldest">Oldest posts</option>
+                </select>
+                <button class="activity-button reset-filters" type="button" data-reset-filters>Reset filters</button>
             </div>
 
             <div class="discussion-list discussion-list-all">
                 <header class="list-header">
-                <div><h2>Discussion list</h2><small><?= array_sum(array_map(
+                <div><h2>Discussion list</h2><small data-discussion-total><?= array_sum(array_map(
                     static fn(array $userData): int => count($userData['topics']),
                     $users
                 )) ?></small></div>
                 <div class="list-columns"><span>Replies</span><span>Activity</span></div>
             </header>
+
+            <p class="no-discussions" data-no-discussions role="status" hidden>No discussions match your filters.</p>
 
             <?php
             $topicCount = 0;
@@ -68,14 +67,18 @@
                     $category = $topicData['category'];
                     $topicCount++;
                     ?>
-                <article class="discussion-row">
+                <article class="discussion-row"
+                         data-title="<?= e($topic->getTitle()) ?>"
+                         data-author="<?= e($author->getName()) ?>"
+                         data-category="<?= e($category?->getName() ?? 'Uncategorized') ?>"
+                         data-created-at="<?= e($topic->getCreatedAt()->format('U')) ?>">
                     <div class="discussion-main">
                         <span class="avatar">
                             <img src="<?= $link->asset($author->getProfilePicture()) ?>"
                                  alt="<?= e($author->getName()) ?>'s profile picture">
                         </span>
                         <div>
-                            <a href="#"><?= e($topic->getTitle()) ?></a>
+                            <a href="<?= $link->url('topic.index', ['id' => $topic->getId()]) ?>"><?= e($topic->getTitle()) ?></a>
                             <p><?= e($category?->getName() ?? 'Uncategorized') ?> · <?= e($author->getName()) ?></p>
                         </div>
                     </div>
@@ -88,7 +91,7 @@
             } ?>
 
             <footer class="list-footer">
-                <span>Showing <?= $topicCount ?> discussion<?= $topicCount === 1 ? '' : 's' ?></span>
+                <span data-discussion-count>Showing <?= $topicCount ?> discussion<?= $topicCount === 1 ? '' : 's' ?></span>
                 <nav><a href="#">1</a><a href="#">2</a><a href="#">3</a><a href="#">22</a></nav>
             </footer>
             </div>
