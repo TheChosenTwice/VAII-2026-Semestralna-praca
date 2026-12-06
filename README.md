@@ -74,6 +74,16 @@ Webová stránka bude umožňovať prezeranie diskusií, registráciu používat
 - Zobrazovanie najnovších diskusií ako prvých.
 - Možnosť správcu spravovať používateľské účty.
 
+## Testovacie užívateľské účty
+  - Používateľské meno: Jablko  
+  - Heslo: jablko  
+  - Rola: user
+
+  - Používateľské meno: Hruska  
+  - Heslo: hruska  
+  - Rola: user
+
 ### Zdroje
 <a target="_blank" href="https://icons8.com/icon/NsCIoEt5vdsV/study-bunny">Study Bunny</a> icon by <a target="_blank" href="https://icons8.com">Icons8</a>  
 <a target="_blank" href="https://icons8.com/icon/12438/customer">Customer</a> icon by <a target="_blank" href="https://icons8.com">Icons8</a>
+

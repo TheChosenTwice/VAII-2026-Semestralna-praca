@@ -14,7 +14,7 @@ class TopicController extends BaseController
 {
     public function authorize(Request $request, string $action): bool
     {
-        return $action === 'mytopics' || $this->user->isLoggedIn();
+        return $action === 'index' || $action === 'mytopics' || $this->user->isLoggedIn();
     }
 
     /**
